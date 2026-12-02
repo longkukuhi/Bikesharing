@@ -29,6 +29,20 @@ in place. To build a new sample from scratch, run db_script.py once in a
 fresh working directory. It inserts fixed sample IDs and can report duplicate
 keys if run on an already-seeded database.
 
+Session and map configuration
+-----------------------------
+
+For a local demo, the app generates a random session signing key under
+$XDG_CONFIG_HOME/bikesharing/session.key (by default,
+~/.config/bikesharing/session.key). It reuses the key after a restart.
+For a deployment, set BIKESHARING_SECRET_KEY in the deployment environment
+or secret manager to a generated random value shared by every app worker.
+Changing this value signs out existing sessions.
+
+To enable maps, set GOOGLE_MAPS_API_KEY to a browser key restricted to
+your site's HTTP referrers and the Maps JavaScript API. Rental and operator
+forms work without a map key.
+
 Where the code lives
 --------------------
 
